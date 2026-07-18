@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  control-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C firmware test
+  hil-scenarios:
+    runs-on: ubuntu-latest
+    needs: [control-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/run_hil_scenarios.py
